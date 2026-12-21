@@ -979,8 +979,7 @@ var BaseRactive = Ractive.extend({ // jshint ignore:line
   uri: function(entity) {
     // TODO switch to use modularized version
     //console.log('uri: '+entity);
-    var saveObserver = ractive.get('saveObserver');
-    ractive.set('saveObserver', false);
+    // Templates call this through localId; reactive writes here cause recursive rendering.
     var uri;
     try {
       if ('links' in entity) {
@@ -1003,7 +1002,6 @@ var BaseRactive = Ractive.extend({ // jshint ignore:line
     } catch (e) {
       console.error('Cannot get URI of '+JSON.stringify(entity)+'. '+e);
     }
-    ractive.set('saveObserver', saveObserver);
     return uri;
   }
 });

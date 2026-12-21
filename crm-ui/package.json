@@ -31,7 +31,9 @@
     "gulp-util": "^3.0.8",
     "gulp-zip": "^4.2.0",
     "jshint": "^2.13.4",
+    "jsdom": "^26.1.0",
     "minimist": "^1.2.6",
+    "ractive": "0.10.14",
     "through2": "^2.0.5"
   }
 }
