@@ -137,6 +137,7 @@ gulp.task('_deploy', function() {
     .pipe(rsync({
       root: buildDir+'/',
       hostname: config.server.host,
+      username: config.server.usr,
       destination: config.server.dir,
       archive: false,
       silent: false,

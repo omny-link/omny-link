@@ -3,6 +3,10 @@ set -e
 
 echo "Setting up CRM development environment..."
 
+# Install the CLI globally; crm-ui supplies the project-local Gulp version.
+echo "Installing Gulp CLI..."
+npm install --global gulp-cli@3.1.0
+
 # Setup Node.js crm-ui-next project
 if [ -d "crm-ui-next" ]; then
     echo "Setting up crm-ui-next..."
