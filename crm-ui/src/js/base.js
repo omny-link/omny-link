@@ -1011,7 +1011,8 @@ var BaseRactive = Ractive.extend({ // jshint ignore:line
 $(document).ready(function() {
   try {
     ractive.keycloak = Keycloak('/keycloak.json');
-    ractive.keycloak.init({ onLoad: 'login-required' })
+    // Redirect URIs cannot contain a fragment, including stale OAuth callback parameters.
+    ractive.keycloak.init({ onLoad: 'login-required', redirectUri: window.location.href.split('#')[0] })
     .then(function(authenticated) {
       console.info(authenticated ? 'authenticated' : 'not authenticated');
       if ('cm' in ractive && 'options' in ractive.cm) {

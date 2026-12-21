@@ -26,7 +26,7 @@
 
 5. Start the servers
 
-   Make sure the crm-server is running if working on the dev environemnt!
+   Make sure the crm-server is running if working on the dev environment!
 
    ```sh
    gulp server

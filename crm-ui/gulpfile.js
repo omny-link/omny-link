@@ -35,7 +35,7 @@ gulp.task('scripts', function() {
   //gulp.src([ 'src/sw.js' ])
   //    .pipe(gulp.dest(buildDir));
   return gulp.src([
-    'src/js/**/*.js', '!src/js/**/*.min.js',
+    'src/js/**/*.js', '!src/js/**/*.min.js', '!src/js/keycloak.js',
     'src/catalog/js/**/*.js', '!src/catalog/js/**/*.min.js',
     'src/custmgmt/js/**/*.js', '!src/custmgmt/js/**/*.min.js',
     'src/workmgmt/js/**/*.js', '!src/workmgmt/js/**/*.min.js'
@@ -46,9 +46,14 @@ gulp.task('scripts', function() {
   .pipe(gulp.dest(buildDir+'/'+vsn+'/js'));
 });
 
+gulp.task('vendor-scripts', function() {
+  return gulp.src('src/js/keycloak.js')
+      .pipe(gulp.dest(buildDir+'/'+vsn+'/js'));
+});
+
 gulp.task('lint', function() {
   return gulp.src([
-    'src/js/**/*.js', '!src/js/**/*.min.js',
+    'src/js/**/*.js', '!src/js/**/*.min.js', '!src/js/keycloak.js',
     'src/catalog/js/**/*.js', '!src/catalog/js/**/*.min.js',
     'src/custmgmt/js/**/*.js', '!src/custmgmt/js/**/*.min.js',
     '!src/js/vendor/**/*.js'
@@ -67,7 +72,7 @@ gulp.task('styles', function() {
 });
 
 gulp.task('compile',
-  gulp.series('lint', 'scripts', 'styles')
+  gulp.series('lint', 'scripts', 'vendor-scripts', 'styles')
 );
 
 gulp.task('server', function(done) {
