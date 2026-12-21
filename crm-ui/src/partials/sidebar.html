@@ -13,13 +13,13 @@
    License for the specific language governing permissions and limitations under
    the License.
 -->
-<div class="menu-burger navbar-side" on-click="toggleSidebar()">
+<div class="menu-burger navbar-side" on-click="@this.toggleSidebar()">
   <span class="clickable glyphicon icon-btn glyphicon-menu-hamburger" title="{{title}}"></span>
 </div>
 <div class="toolbar {{#profile.toolbarPosition}}toolbar-{{profile.toolbarPosition}}{{/}} {{^profile.toolbarPosition}}toolbar-left{{/}}">
   <ul>
     <li>
-      <span class="clickable glyphicon icon-btn glyphicon-menu-hamburger" on-click="toggleSidebar()" title="{{title}}"></span>
+      <span class="clickable glyphicon icon-btn glyphicon-menu-hamburger" on-click="@this.toggleSidebar()" title="{{title}}"></span>
     </li>
     {{#tenant.toolbar:idx}}
       {{#if matchRole(role) && featureEnabled(feature)}}

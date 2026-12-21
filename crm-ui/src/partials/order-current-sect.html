@@ -24,7 +24,7 @@
       {{/}}
       <span>{{#if current.contact}}{{current.contact.fullName}}{{/if}}</span>
       <span class="pull-right">
-        <a class="clickable admin glyphicon glyphicon-btn glyphicon-remove" aria-hidden="true" on-click="delete(current)" title="Delete this record"></a>
+        <a class="clickable admin glyphicon glyphicon-btn glyphicon-remove" aria-hidden="true" on-click="@this.delete(current)" title="Delete this record"></a>
         {{#if tenant.features.notesOnOrder ||  tenant.features.documentsOnOrder}}
           <a class="clickable glyphicon glyphicon-btn glyphicon-paperclip" href="#notes" title="Jump to Notes"></a>
         {{/if}}
@@ -36,7 +36,7 @@
             <ul class="dropdown dropdown-menu" id="customActionMenu" role="menu">
               {{#each tenant.orderActions }}
                 {{#name && matchRole(role) && featureEnabled(feature)}}
-                  <li on-click="startCustomAction(ref, name, current, url)">{{name}}</li>
+                  <li on-click="@this.startCustomAction(ref, name, current, url)">{{name}}</li>
                 {{elseif name==undefined}}
                   <li class="divider"></li>
                 {{/}}
@@ -52,7 +52,7 @@
             <ul class="dropdown dropdown-menu" id="customActionMenu" role="menu">
               {{#each tenant.orderActions }}
                 {{#name && matchRole(role) && featureEnabled(feature)}}
-                  <li on-click="startCustomAction(ref, name, current, url)">{{name}}</li>
+                  <li on-click="@this.startCustomAction(ref, name, current, url)">{{name}}</li>
                 {{elseif name==undefined}}
                   <li class="divider"></li>
                 {{/}}

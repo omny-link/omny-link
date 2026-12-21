@@ -27,7 +27,7 @@
         </li>
         <li class="form-group">
           <label class="textarea col-md-2 col-sm-3 required">Process Markup:</label>
-          <textarea class="col-md-10 col-sm-9 form-control" id="curprocProcessText" on-blur="define(proc)" required style="height: 10em" value="{{proc.processText}}"></textarea>
+          <textarea class="col-md-10 col-sm-9 form-control" id="curprocProcessText" on-blur="@this.define(proc)" required style="height: 10em" value="{{proc.processText}}"></textarea>
           <p class="col-md-offset-2 col-sm-offset-3 hidden-xs help-block">Try a numbered list of tasks</p>
         </li>
         <li class="form-group">
@@ -38,8 +38,8 @@
       </ul>
       <div class="pull-right">
         <input name="tenantId" type="hidden" value="{{tenant.id}}">
-	      <button class="btn" on-click="collapseDesigner()" type="button">Cancel</button>
-	      <button class="btn btn-primary" on-click="deployForm('procForm')" type="button">Deploy</button>
+        <button class="btn" on-click="@this.collapseDesigner()" type="button">Cancel</button>
+        <button class="btn btn-primary" on-click="@this.deployForm('procForm')" type="button">Deploy</button>
 	    </div>
     </fieldset>
   </form>
