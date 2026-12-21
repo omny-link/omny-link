@@ -380,6 +380,7 @@ var ractive = new BaseRactive({
         poweredBy: '',
         profileArea: '',
         sidebar: '',
+        socialModal: '',
         titleArea: '',
         supportBar: ''
       },
