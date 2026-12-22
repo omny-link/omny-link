@@ -626,13 +626,16 @@ var ractive = new BaseRactive({
       fetchAccountContacts: function() {
         console.info('fetchAccountContacts...');
         ractive.set('saveObserver', false);
+        var accountId = ractive.id(ractive.get('current'));
+        ractive.set('orders', []);
         $.ajax({
           dataType: "json",
           url: ractive.getServer() + '/' + ractive.get('tenant.id') +
               '/contacts/findByAccountId?accountId=' +
-              ractive.id(ractive.get('current')),
+              accountId,
           crossDomain: true,
           success: function(data) {
+            if (ractive.id(ractive.get('current')) !== accountId) return;
             ractive.set('saveObserver', false);
             ractive.set('current.contacts', data);
             var contactData = jQuery.map(data, function(n) {
@@ -677,6 +680,7 @@ var ractive = new BaseRactive({
           return;
 
         ractive.set('saveObserver', false);
+        var accountId = ractive.id(account);
 
         var contactIds = '';
         for (let idx in account.contacts) {
@@ -685,14 +689,19 @@ var ractive = new BaseRactive({
             contactIds += ractive.localId(account.contacts[idx]);
           }
         }
-        if (contactIds.length == 0) return; // no contacts means no orders
         ractive.set('current.contactIds',contactIds);
+        if (contactIds.length == 0) {
+          ractive.set('orders', []);
+          ractive.set('saveObserver', true);
+          return; // no contacts means no orders
+        }
 
         $.ajax({
           dataType: "json",
           url: ractive.getServer()+'/'+ractive.get('tenant.id')+'/orders/findByContacts/'+contactIds,
           crossDomain: true,
           success: function(data) {
+            if (ractive.id(ractive.get('current')) !== accountId) return;
             if ('_embedded' in data) {
               data = data._embedded.orders;
             }
@@ -703,18 +712,11 @@ var ractive = new BaseRactive({
 
               // sort order items
               data.forEach(function(d) {
-                let sortedItems = [];
-                d.orderItems.forEach(function(e) {
-                  console.debug('  {} has index {}', e.id, e.index);
-                  if (e.index != undefined) {
-                    sortedItems[e.index-1] = e;
-                  } else {
-                    console.warn(' cannot sort item {} without index, continuing', e.id);
-                    sortedItems = d.orderItems;
-                    return;
-                  }
-                });
-                d.orderItems = sortedItems;
+                if (!Array.isArray(d.orderItems)) d.orderItems = [];
+                d.orderItems = d.orderItems.filter(function(item) { return item && item.status != 'deleted'; });
+                if (d.orderItems.every(function(item) { return item.index != undefined; })) {
+                  d.orderItems.sort(function(a, b) { return a.index - b.index; });
+                }
                 d.stockItemNames = ractive.getStockItemNames(d);
               });
 

@@ -326,19 +326,23 @@ var BaseRactive = Ractive.extend({ // jshint ignore:line
     }
     var stockItemIds = [];
     if (!ractive.get('tenant.features.orderItems')) {
-      console.warn('attempt to find stockItem.name from order');
-      var id = ractive.id(order.stockItem);
-      stockItemIds.push(id.substring(id.lastIndexOf('/') + 1));
+      var id = order.stockItemId;
+      if (id == undefined && order.stockItem != undefined) {
+        id = typeof order.stockItem == 'number' ? order.stockItem : ractive.id(order.stockItem);
+      }
+      if (id != undefined) stockItemIds.push(String(id));
     } else { // tenant.features.orderItems == true
-      console.warn('attempt to find stockItem.names from order.orderItems');
-      stockItemIds = Array.uniq('stockItemId', order.orderItems).split(',');
+      (order.orderItems || []).forEach(function(item) {
+        if (item && item.stockItemId != undefined) {
+          var itemId = String(item.stockItemId);
+          if (stockItemIds.indexOf(itemId) == -1) stockItemIds.push(itemId);
+        }
+      });
     }
-    console.warn('  found '+stockItemIds.length+' stockItemIds: '+stockItemIds);
-    try {
-      return stockItemIds.map(x => Array.findBy('id',x,ractive.get('stockItems')).name ).join();
-    } catch (e) {
-      console.error('  cannot find stockItemNames from '+stockItemIds+', cause: '+e);
-    }
+    return stockItemIds.map(function(stockItemId) {
+      var stockItem = Array.findBy('id', stockItemId, ractive.get('stockItems'));
+      return stockItem == undefined ? '' : stockItem.name;
+    }).filter(function(name) { return name != undefined && name != ''; }).join();
   },
   gravatar: function(email) {
     if (email == undefined) return '';

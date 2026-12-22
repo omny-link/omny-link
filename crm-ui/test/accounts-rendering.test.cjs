@@ -30,6 +30,9 @@ function accountsPage() {
   window.$.each = (items, callback) => {
     if (items) Object.keys(items).forEach(key => callback(key, items[key]));
   };
+  window.$.map = (items, callback) => Array.from(items, callback);
+  window.$.unique = items => [...new Set(items)];
+  window.jQuery = window.$;
   window.$.get = (url, callback) => requests.set(url, callback);
   window.$env = { server: 'https://api.example' };
   window.CustMgmtClient = function() {};
@@ -164,6 +167,100 @@ test('clicking an account runs the real edit handler and selects the correct rec
   assert.equal(ractive.get('currentIdx'), 1);
   assert.equal(selected.length, 1);
   assert.equal(selected[0], ractive.get('accounts.1'));
+});
+
+test('account contacts load and display all orders without embedded stock items', t => {
+  const page = accountsPage();
+  t.after(() => page.dom.window.close());
+  const { window } = page.dom;
+  const requests = [];
+  window.$.ajax = options => requests.push(options);
+  const ractive = page.ractive;
+  ractive.hasRole = () => false;
+  ractive.set('tenant', {
+    id: 'alife', features: { orders: true, orderName: true }, strings: { orders: 'Orders' }, partials: []
+  });
+  ractive.set('current', { id: 23162, contacts: [] });
+  page.load('currentAccountSect');
+  page.load('currentOrderListSect');
+  ractive.fetchAccountContacts();
+  assert.match(requests[0].url, /\/contacts\/findByAccountId\?accountId=23162$/);
+  requests[0].success([{ id: 43078, fullName: 'Example contact' }]);
+  assert.match(requests[1].url, /\/orders\/findByContacts\/43078$/);
+  requests[1].success(Array.from({ length: 7 }, (_, index) => ({
+    id: index + 1, contactId: 43078, name: 'Order ' + (index + 1), type: 'order',
+    stockItemId: 12, orderItems: index === 0 ? undefined : []
+  })));
+  assert.deepEqual(page.errors, []);
+  assert.equal(ractive.get('orders').length, 7);
+  assert.equal(window.document.querySelectorAll('#orderSect tbody > tr:not(.feedback):not(.orderItems)').length, 7);
+  assert.match(window.document.querySelector('#orderSect tbody').textContent, /Order 7/);
+  assert.match(window.document.querySelector('#orderSect tbody').textContent, /Example contact/);
+  assert.match(window.document.querySelector('#orderSect h3 a').getAttribute('href'), /accountId=23162&q=contactId:43078/);
+});
+
+test('stock item names tolerate missing data and resolve IDs without losing distinct items', t => {
+  const page = accountsPage();
+  t.after(() => page.dom.window.close());
+  const ractive = page.ractive;
+  ractive.set('tenant', { features: { orderItems: false } });
+  assert.equal(ractive.getStockItemNames({}), '');
+  assert.equal(ractive.getStockItemNames({ stockItemId: 12 }), '');
+  ractive.set('stockItems', [{ id: 2, name: 'Two' }, { id: 12, name: 'Twelve' }]);
+  assert.equal(ractive.getStockItemNames({ stockItemId: 12 }), 'Twelve');
+  assert.equal(ractive.getStockItemNames({ stockItem: { id: 2 } }), 'Two');
+  ractive.set('tenant.features.orderItems', true);
+  assert.equal(ractive.getStockItemNames({}), '');
+  assert.equal(ractive.getStockItemNames({ orderItems: [
+    { stockItemId: 12 }, { stockItemId: 2 }, { stockItemId: 12 }, { stockItemId: 999 }, {}
+  ] }), 'Twelve,Two');
+  assert.deepEqual(page.errors, []);
+});
+
+test('account orders preserve indexed and unindexed order items', t => {
+  const page = accountsPage();
+  t.after(() => page.dom.window.close());
+  const { window } = page.dom;
+  const requests = [];
+  window.$.ajax = options => requests.push(options);
+  const ractive = page.ractive;
+  ractive.set('tenant', { id: 'alife', features: { orders: true, orderItems: true } });
+  ractive.set('current', { id: 23162, contacts: [{ id: 43078 }] });
+  ractive.fetchOrders(ractive.get('current'));
+  requests[0].success([
+    { id: 1, orderItems: [{ id: 'third', index: 3 }, { id: 'removed', index: 2, status: 'deleted' }, { id: 'first', index: 1 }] },
+    { id: 2, orderItems: [{ id: 'unindexed' }, { id: 'indexed', index: 2 }] },
+    { id: 3 }
+  ]);
+  assert.deepEqual(Array.from(ractive.get('orders.0.orderItems'), item => item.id), ['first', 'third']);
+  assert.deepEqual(Array.from(ractive.get('orders.1.orderItems'), item => item.id), ['unindexed', 'indexed']);
+  assert.equal(ractive.get('orders.2.orderItems').length, 0);
+  assert.deepEqual(page.errors, []);
+});
+
+test('account changes discard stale order and contact responses and clear empty results', t => {
+  const page = accountsPage();
+  t.after(() => page.dom.window.close());
+  const { window } = page.dom;
+  const requests = [];
+  window.$.ajax = options => requests.push(options);
+  const ractive = page.ractive;
+  ractive.set('tenant', { id: 'alife', features: { orders: true } });
+  ractive.set('current', { id: 1, contacts: [{ id: 10 }] });
+  ractive.fetchOrders(ractive.get('current'));
+  ractive.fetchAccountContacts();
+  ractive.set('current', { id: 2 });
+  ractive.fetchAccountContacts();
+  requests[1].success([{ id: 10 }]);
+  assert.equal(ractive.get('current.contacts'), undefined);
+  requests[2].success([]);
+  assert.equal(ractive.get('current.contactIds'), '');
+  assert.equal(ractive.get('orders').length, 0);
+  assert.equal(ractive.get('saveObserver'), true);
+  requests[0].success([{ id: 100, contactId: 10, orderItems: [] }]);
+  assert.equal(ractive.get('orders').length, 0);
+  assert.equal(requests.length, 3);
+  assert.deepEqual(page.errors, []);
 });
 
 function notesPage(t) {
