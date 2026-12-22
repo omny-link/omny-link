@@ -40,7 +40,7 @@
     <span>Instances</span>
     <span class="pull-right">
       <span class="clickable glyphicon icon-btn kp-icon-refresh" aria-hidden="true" onclick="ractive.fetchInstances()" title="Refresh instance list"></span>
-      <span class="clickable glyphicon icon-btn kp-icon-remove" on-click="deleteSelectedInstances()" title="Delete selected instances"></span>
+	<span class="clickable glyphicon icon-btn kp-icon-remove" on-click="@this.deleteSelectedInstances()" title="Delete selected instances"></span>
     </span>
   </h3>
   <div class="currentBody col-md-12 col-sm-12 col-xs-12" style="display:none">
@@ -50,12 +50,12 @@
 	        {{#if hasRole('admin') && active!='audit.html'}}
 	          <td><input class="checkbox" type="checkbox" onchange="$('#instancesTable>tbody>tr>td>.checkbox').click();"/></td>
 	        {{/if}}
-	        <th class="a-secondary-label control-label" on-click="sortInstances:businessKey">Name{{#active!='audit.html'}}<span class="sortable {{ sortedInstance('businessKey') }} glyphicon">{{/}}</th>
-	        {{#if hasRole('admin') && showDetails}}<th on-click="sortInstances:id">Id{{#active!='audit.html'}}<span class="sortable {{ sorted('id') }} glyphicon">{{/}}</th>{{/if}}
-	        <th class="a-secondary-label control-label" on-click="sortInstances:startTime">Started{{#active!='audit.html'}}<span class="sortable {{ sortedInstance('startTime') }} glyphicon">{{/}}</th>
-	        <th class="a-secondary-label control-label" on-click="sortInstances:endTime">Completed{{#active!='audit.html'}}<span class="sortable {{ sortedInstance('endTime') }} glyphicon">{{/}}</th>
+	        <th class="a-secondary-label control-label" on-click="['sortInstances','businessKey']">Name{{#active!='audit.html'}}<span class="sortable {{ sortedInstance('businessKey') }} glyphicon">{{/}}</th>
+	        {{#if hasRole('admin') && showDetails}}<th on-click="['sortInstances','id']">Id{{#active!='audit.html'}}<span class="sortable {{ sorted('id') }} glyphicon">{{/}}</th>{{/if}}
+	        <th class="a-secondary-label control-label" on-click="['sortInstances','startTime']">Started{{#active!='audit.html'}}<span class="sortable {{ sortedInstance('startTime') }} glyphicon">{{/}}</th>
+	        <th class="a-secondary-label control-label" on-click="['sortInstances','endTime']">Completed{{#active!='audit.html'}}<span class="sortable {{ sortedInstance('endTime') }} glyphicon">{{/}}</th>
 	        {{#if .!=undefined && !..ended}}
-	          <th class="a-secondary-label control-label" on-click="sortInstances:activityId">Current task{{#active!='audit.html'}}<span class="sortable {{ sortedInstance('activityId') }} glyphicon">{{/}}</th>
+	          <th class="a-secondary-label control-label" on-click="['sortInstances','activityId']">Current task{{#active!='audit.html'}}<span class="sortable {{ sortedInstance('activityId') }} glyphicon">{{/}}</th>
 	        {{/if}}
 	        <th class="action-icons">Actions</th>
 	      </tr>
@@ -79,7 +79,7 @@
 	            {{/if}}
 	            <td>
                   {{#active!='audit.html'}}
-	                <span class="clickable glyphicon icon-btn kp-icon-eye-blocked" on-click="toggleAuditTrail(this,i)"></span>
+	                <span class="clickable glyphicon icon-btn kp-icon-eye-blocked" on-click="@this.toggleAuditTrail(this,i)"></span>
                   {{/}}
                   <a aria-hidden="true" href="jobs.html?q={{id}}" target="_blank" title="Show tasks for this process instance">
                     <span class="clickable glyphicon icon-btn kp-icon-check"></span>
@@ -90,7 +90,7 @@
                     </a>
                   {{/}}
 	              {{#active!='audit.html'}}
-                    <span class="clickable glyphicon icon-btn kp-icon-remove" on-click="deleteInstance(this,i)"></span>
+					<span class="clickable glyphicon icon-btn kp-icon-remove" on-click="@this.deleteInstance(this,i)"></span>
                   {{/}}
 	            </td>
 	          </tr>

@@ -21,16 +21,16 @@
           <th><input class="checkbox" type="checkbox"/></th>
         {{/}}
         {{#accounts.0.orgCode}}
-          {{#tenant.features.account}}<th on-click="sort:orgCode">{{#tenant.strings.orgCode}}{{tenant.strings.orgCode}}{{else}}Code{{/}}<span class="sortable {{ sorted('orgCode') }} glyphicon"></th>{{/}}
+          {{#tenant.features.account}}<th on-click="['sort','orgCode']">{{#tenant.strings.orgCode}}{{tenant.strings.orgCode}}{{else}}Code{{/}}<span class="sortable {{ sorted('orgCode') }} glyphicon"></th>{{/}}
         {{/}}
-        {{#tenant.features.account}}<th on-click="sort:name">{{#tenant.strings.account}}{{tenant.strings.account}}{{else}}Account{{/}}<span class="sortable {{ sorted('accountName') }} glyphicon"></th>{{/}}
+        {{#tenant.features.account}}<th on-click="['sort','name']">{{#tenant.strings.account}}{{tenant.strings.account}}{{else}}Account{{/}}<span class="sortable {{ sorted('accountName') }} glyphicon"></th>{{/}}
         {{#tenant.features.marketing || tenant.features.stage}}
-          <th on-click="sort:stage">{{#tenant.strings.accountStage}}{{tenant.strings.accountStage}}{{else}}Stage{{/}}<span class="sortable {{ sorted('stage') }} glyphicon"></th>
+          <th on-click="['sort','stage']">{{#tenant.strings.accountStage}}{{tenant.strings.accountStage}}{{else}}Stage{{/}}<span class="sortable {{ sorted('stage') }} glyphicon"></th>
         {{/}}
-        <th on-click="sort:accountType">{{#tenant.strings.accountType}}{{tenant.strings.accountType}}{{else}}Account Type{{/}}<span class="sortable {{ sorted('accountType') }} glyphicon"></th>
-        <th on-click="sort:owner">{{#tenant.strings.owner}}{{tenant.strings.owner}}{{else}}Owned by{{/}}<span class="sortable {{ sorted('owner') }} glyphicon"></th>
-        <th on-click="sort:firstContact">{{#tenant.strings.created}}{{tenant.strings.created}}{{else}}First Contact{{/}}<span class="sortable {{ sorted('firstContact') }} glyphicon"></th>
-        <th class="" on-click="sort:lastUpdated">{{#tenant.strings.lastUpdated}}{{tenant.strings.lastUpdated}}{{else}}Last Updated{{/}}<span class="sortable {{ sorted('lastUpdated') }} glyphicon"></span></th>
+        <th on-click="['sort','accountType']">{{#tenant.strings.accountType}}{{tenant.strings.accountType}}{{else}}Account Type{{/}}<span class="sortable {{ sorted('accountType') }} glyphicon"></th>
+        <th on-click="['sort','owner']">{{#tenant.strings.owner}}{{tenant.strings.owner}}{{else}}Owned by{{/}}<span class="sortable {{ sorted('owner') }} glyphicon"></th>
+        <th on-click="['sort','firstContact']">{{#tenant.strings.created}}{{tenant.strings.created}}{{else}}First Contact{{/}}<span class="sortable {{ sorted('firstContact') }} glyphicon"></th>
+        <th class="" on-click="['sort','lastUpdated']">{{#tenant.strings.lastUpdated}}{{tenant.strings.lastUpdated}}{{else}}Last Updated{{/}}<span class="sortable {{ sorted('lastUpdated') }} glyphicon"></span></th>
         <th>{{#tenant.strings.alerts}}{{tenant.strings.alerts}}{{else}}Alerts{{/}}</th>
         <th>{{#tenant.strings.tags}}{{tenant.strings.tags}}{{else}}Tags{{/}}</th>
         <th class="col-actions">Actions</th>
@@ -40,27 +40,27 @@
       {{#each sort(accounts,sortColumn,sortAsc):i}}
         {{# matchSearch(this) }}
           <tr {{#if stage!=undefined}}class="{{stage.toSlug()}}"{{/if}} data-href="{{id}}">
-            <td on-click="edit(this)">{{i+1}}</td>
+            <td on-click="@this.edit(this)">{{i+1}}</td>
             {{#tenant.features.merge}}
-              <td><input class="checkbox" type="checkbox" on-change="selectMultiple(this)"/></td>
+              <td><input class="checkbox" type="checkbox" on-change="@this.selectMultiple(this)"/></td>
             {{/}}
             {{#accounts.0.orgCode}}
-              <td on-click="edit(this)">{{orgCode}}</td>
+              <td on-click="@this.edit(this)">{{orgCode}}</td>
             {{/}}
-            <td on-click="edit(this)">{{name}}</td>
+            <td on-click="@this.edit(this)">{{name}}</td>
             {{#tenant.features.marketing || tenant.features.stage}}
-              <td on-click="edit(this)">{{stage}}</td>
+              <td on-click="@this.edit(this)">{{stage}}</td>
             {{/}}
-            <td on-click="edit(this)">{{accountType}}</td>
-            <td on-click="edit(this)">{{{gravatar(owner)}}}</td>
-            <td on-click="edit(this)">{{formatDate(firstContact)}}</td>
-            <td on-click="edit(this)">{{formatDate(lastUpdated)}}</td>
-            <td on-click="edit(this)"><span class="alert-counter {{#formatAlertCount(alerts)>0}}alert-danger{{else}}alert-success{{/}}">{{#alerts}}{{formatAlertCount(alerts)}}{{else}}0{{/}}</span></td>
-            <td on-click="edit(this)">{{{formatTags(tags)}}}</td>
+            <td on-click="@this.edit(this)">{{accountType}}</td>
+            <td on-click="@this.edit(this)">{{{gravatar(owner)}}}</td>
+            <td on-click="@this.edit(this)">{{formatDate(firstContact)}}</td>
+            <td on-click="@this.edit(this)">{{formatDate(lastUpdated)}}</td>
+            <td on-click="@this.edit(this)"><span class="alert-counter {{#formatAlertCount(alerts)>0}}alert-danger{{else}}alert-success{{/}}">{{#alerts}}{{formatAlertCount(alerts)}}{{else}}0{{/}}</span></td>
+            <td on-click="@this.edit(this)">{{{formatTags(tags)}}}</td>
             <td class="col-actions">
-              <a class="clickable glyphicon glyphicon-btn glyphicon-transfer" aria-hidden="true" on-click="mergeContacts(this)" style="display:none;" title="Merge two records"></a>
-            <a class="clickable admin glyphicon glyphicon-btn glyphicon-remove" aria-hidden="true" on-click="deleteAccount(this)" title="Delete this record"></a>
-            <a class="clickable glyphicon glyphicon-btn glyphicon-pencil" aria-hidden="true" on-click="edit(this)" title="View or edit this contact"></a>
+              <a class="clickable glyphicon glyphicon-btn glyphicon-transfer" aria-hidden="true" on-click="@this.mergeContacts(this)" style="display:none;" title="Merge two records"></a>
+            <a class="clickable admin glyphicon glyphicon-btn glyphicon-remove" aria-hidden="true" on-click="@this.deleteAccount(this)" title="Delete this record"></a>
+            <a class="clickable glyphicon glyphicon-btn glyphicon-pencil" aria-hidden="true" on-click="@this.edit(this)" title="View or edit this contact"></a>
             <a class="clickable glyphicon glyphicon-btn glyphicon-new-window" aria-hidden="true" on-click="openInNewWindow(this)" style="display:none" title="View or edit this contact"></a>
           </td>
         </tr>

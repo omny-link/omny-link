@@ -35,9 +35,9 @@
                <td class="field-text" colspan="1">
                  <input class="form-control" id="docName" maxlength="60" placeholder="Name or title" required value="{{..name}}"/>
                  <p class="help-block">&nbsp;</p>
-                 <input class="form-control" id="doc" maxlength="255" on-blur="saveDoc()" placeholder="Paste document link here" required type="url" value="{{..url}}"/>
+                 <input class="form-control" id="doc" maxlength="255" on-blur="@this.saveDoc()" placeholder="Paste document link here" required type="url" value="{{..url}}"/>
                  <p class="help-block">Remember to start your link with http:// or https://</p>
-                 <a on-click="cancelDoc()">Cancel</a>
+                 <a on-click="@this.cancelDoc()">Cancel</a>
                </td>
              {{/}}
            </tr>

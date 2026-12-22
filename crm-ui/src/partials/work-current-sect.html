@@ -41,7 +41,7 @@
         <li class="form-group">
           <label class="">Due:</label>
           {{#if current.variables['initiator']!=undefined && current.variables['initiator']!='anonymousUser'}}
-          <input class="form-control" id="curDueDate" on-change="save()" placeholder="yyyy-mm-dd" {{#if current.variables.initiator!=profile.email}}readonly disabled{{/if}} type="date" value="{{current.dueDate}}">
+          <input class="form-control" id="curDueDate" on-change="@this.save()" placeholder="yyyy-mm-dd" {{#if current.variables.initiator!=profile.email}}readonly disabled{{/if}} type="date" value="{{current.dueDate}}">
           {{/if}}
         </li>
         <li class="form-group initiator">
@@ -55,30 +55,30 @@
     {{>userForm { current: current } }}
   </form>
 
-  <button class="btn" on-click="showResults()" type="button">Return To List</button>
+  <button class="btn" on-click="@this.showResults()" type="button">Return To List</button>
   {{#if current.processInstanceId !== null}}
     <div class="btn-group">
       <button class="btn btn-warning dropdown-toggle" id="remindBtn" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Remind Me ... <span class="caret"></span></button>
       <ul class="dropdown-menu btn-warning has-warning" aria-labelledby="remindBtn">
-        <li class="btn-warning" on-click="deferTask('P1D')">Tomorrow</li>
+        <li class="btn-warning" on-click="@this.deferTask('P1D')">Tomorrow</li>
         <!-- <li class="btn-warning" on-click="deferTask()">Next Monday</li>-->
-        <li class="btn-warning" on-click="deferTask('P7D')">In a week</li>
-        <li class="btn-warning" on-click="deferTask('P14D')">In a fortnight</li>
-        <li class="btn-warning" on-click="deferTask('P30D')">In a month</li>
+        <li class="btn-warning" on-click="@this.deferTask('P7D')">In a week</li>
+        <li class="btn-warning" on-click="@this.deferTask('P14D')">In a fortnight</li>
+        <li class="btn-warning" on-click="@this.deferTask('P30D')">In a month</li>
         <li class="btn-warning text-warning warning">
-          <input class="form-control" min="{{today}}" on-change="deferTask()" style="width: 165px" type="date" value="{{deferUntil}}"/>
+          <input class="form-control" min="{{today}}" on-change="@this.deferTask()" style="width: 165px" type="date" value="{{deferUntil}}"/>
         </li>
       </ul>
     </div>
 
     <div class="pull-right">
-      <button class="btn btn-success" on-click="submitCompleteTask()" type="button">Mark Complete</button>
-      <button class="btn btn-danger" on-click="endInstance(current.processInstanceId)" type="button">Delete</button>
+      <button class="btn btn-success" on-click="@this.submitCompleteTask()" type="button">Mark Complete</button>
+      <button class="btn btn-danger" on-click="@this.endInstance(current.processInstanceId)" type="button">Delete</button>
     </div>
   {{else}}
     <div class="pull-right">
-      <button class="btn btn-success" on-click="endTask(current.id)" type="button">Mark Complete</button>
-      <button class="btn btn-danger" on-click="endTask(current.id)" type="button">Delete</button>
+      <button class="btn btn-success" on-click="@this.endTask(current.id)" type="button">Mark Complete</button>
+      <button class="btn btn-danger" on-click="@this.endTask(current.id)" type="button">Delete</button>
     </div>
   {{/if}}
 </section>

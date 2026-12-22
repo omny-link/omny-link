@@ -36,14 +36,14 @@
             <td class="field-text" {{# lessThan24hAgo(created)}}notyetcontenteditable{{/}}>{{{formatContent(..content)}}}</td>
           {{else}}
             <td class="field-text">
-              <textarea id="note" on-blur="saveNote(.)" placeholder="Type your note here" required style="width:100%;" value={{..content}}></textarea>
+              <textarea id="note" on-blur="@this.saveNote(.)" placeholder="Type your note here" required style="width:100%;" value={{..content}}></textarea>
               <br/>
-              <a on-click="cancelNote()">Cancel</a>
+              <a on-click="@this.cancelNote()">Cancel</a>
             </td>
           {{/}}
           <td class="pull-right">
-            <span class="glyphicon glyphicon-btn {{#favorite}}glyphicon-star{{else}}glyphicon-star-empty{{/}}" on-click="toggleNoteFavorite(j)"></span>
-              <span class="glyphicon glyphicon-btn {{#confidential==true}}kp-icon-lock{{else}}kp-icon-unlock{{/}}" on-click="toggleNoteConfidentiality(j)"></span>
+            <span class="glyphicon glyphicon-btn {{#favorite}}glyphicon-star{{else}}glyphicon-star-empty{{/}}" on-click="@this.toggleNoteFavorite(j)"></span>
+              <span class="glyphicon glyphicon-btn {{#confidential==true}}kp-icon-lock{{else}}kp-icon-unlock{{/}}" on-click="@this.toggleNoteConfidentiality(j)"></span>
             </td>
         </tr>
       {{/each}}

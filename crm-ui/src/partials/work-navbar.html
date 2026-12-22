@@ -13,10 +13,10 @@
    License for the specific language governing permissions and limitations under
    the License.
 -->
-<a id="tasksTableToggle" class="clickable glyphicon icon-btn kp-icon-caret-down" aria-hidden="true" on-click="toggleResults()" title="Collapse or expand the task table"></a>
+<a id="tasksTableToggle" class="clickable glyphicon icon-btn kp-icon-caret-down" aria-hidden="true" on-click="@this.toggleResults()" title="Collapse or expand the task table"></a>
 <span>Tasks</span>
-<a class="clickable glyphicon icon-btn kp-icon-envelope admin" aria-hidden="true" on-click="newMessage()" title="Send a new message"></a>
-<a class="clickable glyphicon icon-btn kp-icon-refresh" aria-hidden="true" on-click="fetch()" title="Refresh the list"></a>
+<a class="clickable glyphicon icon-btn kp-icon-envelope admin" aria-hidden="true" on-click="@this.newMessage()" title="Send a new message"></a>
+<a class="clickable glyphicon icon-btn kp-icon-refresh" aria-hidden="true" on-click="@this.fetch()" title="Refresh the list"></a>
 <input type="search" class="form-control search" placeholder="Search" value="{{searchTerm}}">
 <a class="glyphicon icon-btn kp-icon-search" aria-hidden="true" title="Search for matching contacts"></a>
 <a class="clickable dropdown" aria-hidden="true" title="Show filters">
@@ -24,16 +24,16 @@
     <a class="clickable glyphicon icon-btn kp-icon-filter2 dropdown" aria-hidden="true" title="Show filters"> <span class="caret"></a>
   </a>
   <ul class="dropdown dropdown-menu" role="menu">
-    <li on-click="filter:{idx:1}">Show all</li>
+    <li on-click="@this.fire('filter', @context, {idx:1})">Show all</li>
     <li class="divider"></li>
-    <li on-click="filter:{idx:3,value:'overdue'}">Show overdue</li>
-    <li on-click="filter:{idx:3,value:'due'}">Show due</li>
-    <li on-click="filter:{idx:4,value:'due<2days'}">Show due tomorrow</li>
-    <li on-click="filter:{idx:5,value:'due<7days'}">Show due this week</li>
-    <li on-click="filter:{idx:6,value:'due<28days'}">Show due this month</li>
+    <li on-click="@this.fire('filter', @context, {idx:3,value:'overdue'})">Show overdue</li>
+    <li on-click="@this.fire('filter', @context, {idx:3,value:'due'})">Show due</li>
+    <li on-click="@this.fire('filter', @context, {idx:4,value:'due<2days'})">Show due tomorrow</li>
+    <li on-click="@this.fire('filter', @context, {idx:5,value:'due<7days'})">Show due this week</li>
+    <li on-click="@this.fire('filter', @context, {idx:6,value:'due<28days'})">Show due this month</li>
     <li class="divider"></li>
-    <li on-click="filter:{idx:8,value:'!deferred'}">Show active</li>
-    <li on-click="filter:{idx:9,value:'deferred'}">Show deferred</li>
+    <li on-click="@this.fire('filter', @context, {idx:8,value:'!deferred'})">Show active</li>
+    <li on-click="@this.fire('filter', @context, {idx:9,value:'deferred'})">Show deferred</li>
   </ul>
 </a>
 {{#if tenant.workActions}}
@@ -45,7 +45,7 @@
     <ul class="dropdown dropdown-menu" role="menu">
       {{#each tenant.workActions }}
         {{#name && matchRole(role) && featureEnabled(feature)}}
-          <li on-click="startCustomAction(ref, name, profile, url)">{{name}}</li>
+          <li on-click="@this.startCustomAction(ref, name, profile, url)">{{name}}</li>
         {{elseif name==undefined}}
           <li class="divider"></li>
         {{/}}

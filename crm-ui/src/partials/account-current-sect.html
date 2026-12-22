@@ -18,9 +18,9 @@
     {{#if localId(current)}}
       <h2 class="edit-form">
          {{#current.customFields.orgCode}}
-           <span contenteditable id="curOrgCode" on-focus="editField('#curOrgCode','current.customFields.orgCode')" on-blur="updateField('#curOrgCode','current.customFields.orgCode')">{{current.customFields.orgCode}}</span><span> - </span>
+           <span contenteditable id="curOrgCode" on-focus="@this.editField('#curOrgCode','current.customFields.orgCode')" on-blur="@this.updateField('#curOrgCode','current.customFields.orgCode')">{{current.customFields.orgCode}}</span><span> - </span>
          {{/}}
-         <span contenteditable id="curName2" on-focus="editField('#curName2','current.Name')" on-blur="updateField('#curName2','current.name')">{{current.name}}</span>
+         <span contenteditable id="curName2" on-focus="@this.editField('#curName2','current.Name')" on-blur="@this.updateField('#curName2','current.name')">{{current.name}}</span>
 
          {{#if tenant.features.addressAccount && (current.name != undefined && current.name != '')}}
            <span>{{#if current.town}}, {{current.town}}{{/if}}{{#if current.countyOrCity}}, {{current.countyOrCity}}{{/if}}</span>
@@ -35,7 +35,7 @@
           {{/if}}
           <span class="pull-right">
             {{#matchRole('admin')}}
-              <a class="clickable glyphicon glyphicon-btn glyphicon-remove" aria-hidden="true" on-click="deleteAccount(current)" style="top:-1px" title="Delete this record"></a>
+              <a class="clickable glyphicon glyphicon-btn glyphicon-remove" aria-hidden="true" on-click="@this.deleteAccount(current)" style="top:-1px" title="Delete this record"></a>
             {{/}}
             <a class="clickable glyphicon glyphicon-btn glyphicon-paperclip" href="#notes" title="Jump to Notes"></a>
             {{#if tenant.accountActions!=undefined && tenant.accountActions.length>0 }}
@@ -271,15 +271,15 @@
           <li class="form-group" style="position: relative;left: 0.5rem">
             <div class="btn-group col-md-offset-4 col-sm-offset-4 col-xs-offset-4" role="group" aria-label="...">
               <a class="glyphicon icon-btn kp-icon-twitter{{^current.twitter}} disabled{{/}}" {{#current.twitter}}href="https://twitter.com/{{current.twitter}}"{{else}}disabled {{/}} target="_newtab"></a>
-              <a class="glyphicon icon-btn glyphicon-pencil" on-click="showSocial('twitter','current.twitter')"></a>
+              <a class="glyphicon icon-btn glyphicon-pencil" on-click="@this.showSocial('twitter','current.twitter')"></a>
             </div>
             <div class="btn-group" role="group" aria-label="...">
               <a class="glyphicon glyphicon-btn kp-icon-linkedin{{^current.linkedIn}} disabled{{/}}" {{#current.linkedIn}}href="{{current.linkedIn}}"{{else}}disabled {{/}} target="_newtab"></a>
-              <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="showSocial('linkedIn','current.linkedIn')"></a>
+              <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="@this.showSocial('linkedIn','current.linkedIn')"></a>
             </div>
             <div class="btn-group" role="group" aria-label="...">
               <a class="glyphicon glyphicon-btn kp-icon-facebook{{^current.facebook}} disabled{{/}}" {{#current.facebook}}href="{{current.facebook}}"{{/}} target="_newtab"></a>
-              <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="showSocial('facebook','current.facebook')"></a>
+              <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="@this.showSocial('facebook','current.facebook')"></a>
             </div>
           </li>
         {{/if}}
@@ -322,11 +322,11 @@
             <thead>
               <tr>
                 <th>Main Contact</th>
-                <th class="col-md-2 col-sm-2" on-click="sortContact:fullName">Name<span class="sortable {{ sortedContact('fullName') }} glyphicon glyphicon-btn "></th>
-                <th class="col-md-2 col-sm-2" on-click="sortContact:jobTitle">Job Title<span class="sortable {{ sortedContact('jobTitle') }} glyphicon glyphicon-btn "></th>
-                <th class="col-md-2 col-sm-2" on-click="sortContact:email">Email<span class="sortable {{ sortedContact('email') }} glyphicon glyphicon-btn "></th>
-                <th class="col-md-2 col-sm-2" on-click="sortContact:emailOptIn">Opt in<span class="sortable {{ sortedContact('emailOptIn') }} glyphicon glyphicon-btn "></th>
-                <th class="col-md-2 col-sm-2" on-click="sortContact:phone1">Phone<span class="sortable {{ sortedContact('phone1') }} glyphicon glyphicon-btn "></th>
+                <th class="col-md-2 col-sm-2" on-click="['sortContact','fullName']">Name<span class="sortable {{ sortedContact('fullName') }} glyphicon glyphicon-btn "></th>
+                <th class="col-md-2 col-sm-2" on-click="['sortContact','jobTitle']">Job Title<span class="sortable {{ sortedContact('jobTitle') }} glyphicon glyphicon-btn "></th>
+                <th class="col-md-2 col-sm-2" on-click="['sortContact','email']">Email<span class="sortable {{ sortedContact('email') }} glyphicon glyphicon-btn "></th>
+                <th class="col-md-2 col-sm-2" on-click="['sortContact','emailOptIn']">Opt in<span class="sortable {{ sortedContact('emailOptIn') }} glyphicon glyphicon-btn "></th>
+                <th class="col-md-2 col-sm-2" on-click="['sortContact','phone1']">Phone<span class="sortable {{ sortedContact('phone1') }} glyphicon glyphicon-btn "></th>
                 <th>Twitter</th>
                 <th>Linked In</th>
                 <th>Facebook</th>
@@ -340,7 +340,7 @@
                   <td class="hidden">
                     <span>{{..id}}</span>
                   </td>
-                  <td><input class="radio" name="mainContact" twoway="false" type="radio" checked="{{mainContact}}" on-change="setMainContact(..id)"/></td>
+                  <td><input class="radio" name="mainContact" twoway="false" type="radio" checked="{{mainContact}}" on-change="@this.setMainContact(..id)"/></td>
                   <td class="col-md-2 col-sm-2" data-contact-id="{{..id}}" data-key="fullName">
                     <span>{{fullName}}</span>
                     <input class="hidden form-control" name="fullName" value="{{..fullName}}">
@@ -364,23 +364,23 @@
                   <td class="btn-group-social">
                     <div class="btn-group" role="group" aria-label="...">
                       <a class="glyphicon glyphicon-btn kp-icon-twitter{{^twitter}} disabled{{/}}" {{#twitter}}href="https://twitter.com/{{twitter}}"{{else}}disabled {{/}} target="_newtab" title="{{^twitter}} None entered, click on edit icon to set Twitter handle{{/}}"></a>
-                      <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="showContactSocial(this, 'twitter', 'currentContact.twitter')"></a>
+                      <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="@this.showContactSocial(this, 'twitter', 'currentContact.twitter')"></a>
                     </div>
                   </td>
                   <td class="btn-group-social">
                     <div class="btn-group" role="group" aria-label="...">
                       <a class="glyphicon glyphicon-btn kp-icon-linkedin{{^linkedIn}} disabled{{/}}" {{#linkedIn}}href="{{linkedIn}}"{{else}}disabled {{/}} target="_newtab" title="{{^linkedIn}} None entered, click on edit icon to set LinkedIn page{{/}}"></a>
-                      <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="showContactSocial(this, 'linkedIn', 'currentContact.linkedIn')"></a>
+                      <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="@this.showContactSocial(this, 'linkedIn', 'currentContact.linkedIn')"></a>
                     </div>
                   </td>
                   <td class="btn-group-social">
                     <div class="btn-group" role="group" aria-label="...">
                       <a class="glyphicon glyphicon-btn kp-icon-facebook{{^facebook}} disabled{{/}}" {{#facebook}}href="{{facebook}}"{{else}}disabled {{/}} target="_newtab" title="{{^facebook}} None entered, click on edit icon to set FaceBook page{{/}}"></a>
-                      <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="showContactSocial(this, 'facebook', 'currentContact.facebook')"></a>
+                      <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="@this.showContactSocial(this, 'facebook', 'currentContact.facebook')"></a>
                     </div>
                   </td>
                   <td>
-                    <a class="glyphicon glyphicon-btn glyphicon-pencil" aria-hidden="true" on-click="toggleEditContact(.)" title="Edit this record"></a>
+                    <a class="glyphicon glyphicon-btn glyphicon-pencil" aria-hidden="true" on-click="@this.toggleEditContact(.)" title="Edit this record"></a>
                     {{#if tenant.contactActions!=undefined && tenant.contactActions.length>0 }}
                       <span class="clickable dropdown" aria-hidden="true" title="Start Process">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown" id="customActionBtn" role="button" aria-expanded="false">
@@ -389,7 +389,7 @@
                         <ul class="dropdown dropdown-menu" id="customActionMenu" role="menu">
                           {{#each tenant.contactActions }}
                             {{#name}}
-                              <li on-click="startCustomAction(ref, name, Array.findBy('id',id,current.contacts), url, fullName)" title="{{name}}">{{name}}</li>
+                              <li on-click="@this.startCustomAction(ref, name, Array.findBy('id',id,current.contacts), url, fullName)" title="{{name}}">{{name}}</li>
                             {{else}}
                               <li class="divider"></li>
                             {{/}}
@@ -398,7 +398,7 @@
                       </span>
                     {{/if}}
                     {{#matchRole('admin')  && id}}
-                      <a class="glyphicon glyphicon-btn glyphicon-remove" aria-hidden="true" on-click="deleteContact(.)" title="Delete this record"></a>
+                      <a class="glyphicon glyphicon-btn glyphicon-remove" aria-hidden="true" on-click="@this.deleteContact(.)" title="Delete this record"></a>
                     {{/}}
                   </td>
                 </tr>
