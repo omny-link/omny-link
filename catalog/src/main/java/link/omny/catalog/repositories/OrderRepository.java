@@ -75,7 +75,7 @@ public interface OrderRepository extends CrudRepository<Order, Long> {
     List<Order> findByParentOrderForTenant(@Param("tenantId") String tenantId,
             @Param("parentId") Long parentId);
 
-    @Query("SELECT o FROM Order o LEFT OUTER JOIN o.orderItems oi WHERE (o.stage IS NULL OR o.stage != 'deleted') AND o.tenantId = :tenantId AND o.contactId IN :contactIds AND (oi.status IS NULL OR oi.status != 'deleted') ORDER BY o.lastUpdated DESC")
+        @Query("SELECT DISTINCT o FROM Order o WHERE (o.stage IS NULL OR o.stage != 'deleted') AND o.tenantId = :tenantId AND o.contactId IN :contactIds ORDER BY o.lastUpdated DESC")
     @EntityGraph("orderWithAll")
     List<Order> findAllForContacts(@Param("tenantId") String tenantId,
             @Param("contactIds") Long[] contactIds);
