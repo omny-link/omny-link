@@ -165,9 +165,9 @@ var ractive = new BaseRactive({
       crossDomain: true,
       success: function( data ) {
         if ('_embedded' in data) {
-          ractive.merge('memoDistributions', data._embedded.memoDistributions);
+          ractive.set('memoDistributions', data._embedded.memoDistributions);
         } else {
-          ractive.merge('memoDistributions', data);
+          ractive.set('memoDistributions', data);
         }
         if (ractive.hasRole('admin')) $('.admin').show();
         if (ractive.fetchCallbacks!=null) ractive.fetchCallbacks.fire();
@@ -185,9 +185,9 @@ var ractive = new BaseRactive({
       success: function( data ) {
         console.log('Found '+data.length+' contacts.');
         if ('_embedded' in data) {
-          ractive.merge('contacts', data._embedded.contacts);
+          ractive.set('contacts', data._embedded.contacts);
         } else {
-          ractive.merge('contacts', data);
+          ractive.set('contacts', data);
         }
         var tags = [];
         $('#curRecipients').empty();
@@ -228,9 +228,9 @@ var ractive = new BaseRactive({
       success: function( data ) {
         console.log('Found '+data.length+' memos.');
         if ('_embedded' in data) {
-          ractive.merge('memos', data._embedded.memos);
+          ractive.set('memos', data._embedded.memos);
         } else {
-          ractive.merge('memos', data);
+          ractive.set('memos', data);
         }
         ractive.addDataList({ name: "memos" }, ractive.get('memos'));
        }

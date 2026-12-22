@@ -30,7 +30,7 @@
   <tbody>
   {{#each sort(xTasks,sortColumn,sortAsc):i}}
     {{#if (matchPage('work.html') && matchSearch(this)) || !matchPage('work.html') }}
-    <tr class="{{renderPriority(this)}}" data-href="/tasks/{{id}}">
+    <tr class="{{renderPriority(this)}}" data-href="{{id}}">
       <td on-click="@this.edit(this)">{{i+1}}</td>
       <td on-click="@this.edit(this)">{{businessKey === undefined ? variables['businessKey'] : businessKey}}</td>
       {{#if variables.what}}

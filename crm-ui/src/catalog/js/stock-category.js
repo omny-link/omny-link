@@ -272,9 +272,9 @@ var ractive = new BaseRactive({
       crossDomain: true,
       success: function( data ) {
         if ('_embedded' in data) {
-          ractive.merge('stockCategories', data._embedded.stockCategories);
+          ractive.set('stockCategories', data._embedded.stockCategories);
         } else {
-          ractive.merge('stockCategories', data);
+          ractive.set('stockCategories', data);
         }
         if (ractive.hasRole('admin')) $('.admin').show();
         if (ractive.fetchCallbacks!=null) ractive.fetchCallbacks.fire();

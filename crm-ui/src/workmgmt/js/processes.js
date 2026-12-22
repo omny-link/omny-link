@@ -549,12 +549,12 @@ var ractive = new BaseRactive({
     var values = Array.from(bpmn.querySelectorAll(type), function(obj) {
       return { id: obj.id, name: obj.getAttribute('name') };
     });
-    ractive.merge('current.'+type+'s', values);
+    ractive.set('current.'+type+'s', values);
   },
   fetch: function() {
     console.log('fetch...');
     $.getJSON(ractive.getServer()+'/'+ractive.get('tenant.id')+'/process-definitions', function( data ) {
-      ractive.merge('definitions', data);
+      ractive.set('definitions', data);
       ractive.set('searchMatched',$('#definitionsTable tbody tr:visible').length);
       if (ractive.get('searchMatched')==1) {
         var id = $($('#definitionsTable tbody tr:visible')[0]).data('id');

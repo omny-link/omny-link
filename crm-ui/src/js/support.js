@@ -86,7 +86,7 @@
     $.getJSON(ractive.uri(ractive.get('current'))+'/documents',  function( data ) {
       if ('_embedded' in data) {
         console.log('found docs '+data);
-        ractive.merge('current.documents', data._embedded.documents);
+        ractive.set('current.documents', data._embedded.documents);
         // sort most recent first
         ractive.get('current.documents').sort(function(a,b) { return new Date(b.created)-new Date(a.created); });
       }
