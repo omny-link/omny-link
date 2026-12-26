@@ -9,10 +9,13 @@
       "version": "20"
     },
     "ghcr.io/devcontainers/features/java:1": {
-      "version": "21",
+      "version": "25",
+      "jdkDistro": "nik",
       "installMaven": true,
       "mavenVersion": "3.9"
     },
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/devcontainers/features/git:1": {}
   },
 
