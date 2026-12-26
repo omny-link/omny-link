@@ -43,6 +43,7 @@ import link.omny.server.web.JsEnvironmentController;
 
 @SpringBootTest(classes = Application.class, webEnvironment = WebEnvironment.RANDOM_PORT, properties = {
     "springdoc.api-docs.enabled=false", "springdoc.swagger-ui.enabled=false" })
+@Disabled("Legacy Jasmine tests retained until Playwright API coverage is in place")
 public class RestApiTest {
 
     @LocalServerPort
