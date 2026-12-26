@@ -41,32 +41,32 @@
     {{#each sort(contacts,sortColumn,sortAsc):i}}
       {{# matchSearch(this) }}
         <tr {{#if stage!=undefined}}class="{{stage.toSlug()}}"{{/if}} data-href="{{id}}">
-          <td on-click="edit(this)">{{i+1}}</td>
+          <td on-click="@this.edit(this)">{{i+1}}</td>
           {{#tenant.features.merge}}
-            <td><input class="checkbox" type="checkbox" on-change="selectMultiple(this)"/></td>
+            <td><input class="checkbox" type="checkbox" on-change="@this.selectMultiple(this)"/></td>
           {{/}}
-          <td on-click="edit(this)">{{fullName}}</td>
+          <td on-click="@this.edit(this)">{{fullName}}</td>
           {{#tenant.features.account}}
-            <td on-click="edit(this)">{{account == undefined ? accountName : account.name}}</td>
+            <td on-click="@this.edit(this)">{{account == undefined ? accountName : account.name}}</td>
           {{/}}
           {{#tenant.features.marketing || tenant.features.stage}}
-            <td on-click="edit(this)">{{stage}}</td>
+            <td on-click="@this.edit(this)">{{stage}}</td>
           {{/}}
           {{#tenant.features.marketing || tenant.features.enquiryType}}
-            <td on-click="edit(this)">{{enquiryType}}</td>
+            <td on-click="@this.edit(this)">{{enquiryType}}</td>
           {{/}}
-          <td on-click="edit(this)">{{accountType}}</td>
-          <td on-click="edit(this)">{{{gravatar(owner)}}}</td>
-          <td class="hidden-xs hidden-sm" on-click="edit(this)">{{formatDate(firstContact)}}</td>
-          <td class="hidden-xs" on-click="edit(this)">{{formatDate(lastUpdated)}}</td>
-          <td on-click="edit(this)"><span class="alert-counter {{#formatAlertCount(alerts)>0}}alert-danger{{else}}alert-success{{/}}">{{#alerts}}{{formatAlertCount(alerts)}}{{else}}0{{/}}</span></td>
-          <td on-click="edit(this)">{{{formatTags(tags)}}}</td>
+          <td on-click="@this.edit(this)">{{accountType}}</td>
+          <td on-click="@this.edit(this)">{{{gravatar(owner)}}}</td>
+          <td class="hidden-xs hidden-sm" on-click="@this.edit(this)">{{formatDate(firstContact)}}</td>
+          <td class="hidden-xs" on-click="@this.edit(this)">{{formatDate(lastUpdated)}}</td>
+          <td on-click="@this.edit(this)"><span class="alert-counter {{#formatAlertCount(alerts)>0}}alert-danger{{else}}alert-success{{/}}">{{#alerts}}{{formatAlertCount(alerts)}}{{else}}0{{/}}</span></td>
+          <td on-click="@this.edit(this)">{{{formatTags(tags)}}}</td>
           <td class="col-xs-2 col-actions">
-            <a class="clickable glyphicon icon-btn glyphicon-transfer" aria-hidden="true" on-click="mergeContacts(this)" style="display:none;" title="Merge two records"></a>
+            <a class="clickable glyphicon icon-btn glyphicon-transfer" aria-hidden="true" on-click="@this.mergeContacts(this)" style="display:none;" title="Merge two records"></a>
             {{#if matchRole('admin') || matchRole('analyst') }}
               <a class="clickable glyphicon icon-btn glyphicon-remove" aria-hidden="true" on-click="@this.delete(.)" title="Delete this record"></a>
             {{/if}}
-            <a class="clickable glyphicon icon-btn glyphicon-pencil" aria-hidden="true" on-click="edit(this)" title="View or edit this contact"></a>
+            <a class="clickable glyphicon icon-btn glyphicon-pencil" aria-hidden="true" on-click="@this.edit(this)" title="View or edit this contact"></a>
             <a class="clickable glyphicon icon-btn glyphicon-new-window" aria-hidden="true" on-click="openInNewWindow(this)" style="display:none" title="View or edit this contact"></a>
           </td>
         </tr>

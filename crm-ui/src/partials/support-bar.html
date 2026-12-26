@@ -14,7 +14,7 @@
    the License.
 -->
 {{#tenant.features.supportBar}}
-  <div class="support-bar" on-click="takeScreenshot()">
+  <div class="support-bar" on-click="@this.takeScreenshot()">
     <span class="glyphicon glyphicon-btn glyphicon-bullhorn"></span>
   </div>
 {{/}}
@@ -43,7 +43,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary" on-click="submit()">Submit</button>
+        <button type="button" class="btn btn-primary" on-click="@this.submit()">Submit</button>
       </div>
     </div>
   </div>

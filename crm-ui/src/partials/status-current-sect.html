@@ -171,9 +171,9 @@
 	            {{else}}
 	              <span class="glyphicon glyphicon-btn glyphicon-remove-sign alert-danger" id="curBotInvalid" title="Missing or out of date"></span>
 	              {{#if current.bot.apiKey}}
-	                <span class="glyphicon glyphicon-btn glyphicon-repeat" id="curBotCreate" on-click="createBot(true)" title="Re-create the bot user"></span>
+	                <span class="glyphicon glyphicon-btn glyphicon-repeat" id="curBotCreate" on-click="@this.createBot(true)" title="Re-create the bot user"></span>
 	              {{else}}
-	                <span class="glyphicon glyphicon-btn glyphicon-repeat" id="curBotCreate" on-click="createBot(false)" title="Create the missing bot user"></span>
+	                <span class="glyphicon glyphicon-btn glyphicon-repeat" id="curBotCreate" on-click="@this.createBot(false)" title="Create the missing bot user"></span>
 	              {{/if}}
 	            {{/}}
 	          </td>
@@ -204,7 +204,7 @@
 			      <td class="col-md-2">{{# tenant.strings.accounts}}{{tenant.strings.accounts}}{{else}}Accounts{{/}}</td>
 			      <td class="col-md-8">{{currentSummary.accounts}}</td>
 			      <td class="col-md-2">
-			        <a aria-hidden="true" class="glyphicon glyphicon-btn glyphicon-cloud-download" download="accounts.csv" on-click="download('accounts')" title="Download CSV file"></a>
+			        <a aria-hidden="true" class="glyphicon glyphicon-btn glyphicon-cloud-download" download="accounts.csv" on-click="@this.download('accounts')" title="Download CSV file"></a>
 			      </td>
 			    </tr>
 			    <tr>
@@ -212,7 +212,7 @@
 			      <td class="col-md-2">{{# tenant.strings.contacts}}{{tenant.strings.contacts}}{{else}}Contacts{{/}}</td>
 			      <td class="col-md-8">{{currentSummary.contacts}}</td>
 			      <td class="col-md-2">
-			        <a aria-hidden="true" class="glyphicon glyphicon-btn glyphicon-cloud-download" on-click="download('contacts')" title="Download CSV file"></a>
+			        <a aria-hidden="true" class="glyphicon glyphicon-btn glyphicon-cloud-download" on-click="@this.download('contacts')" title="Download CSV file"></a>
 			      </td>
 			    </tr>
 			    <tr>
@@ -220,7 +220,7 @@
 			      <td class="col-md-2">{{# tenant.strings.orders}}{{tenant.strings.orders}}{{else}}Orders{{/}}</td>
 			      <td class="col-md-8">{{currentSummary.orders}}</td>
 			      <td class="col-md-2">
-			        <a aria-hidden="true" class="glyphicon glyphicon-btn glyphicon-cloud-download" on-click="download('orders')" title="Download CSV file"></a>
+			        <a aria-hidden="true" class="glyphicon glyphicon-btn glyphicon-cloud-download" on-click="@this.download('orders')" title="Download CSV file"></a>
 			      </td>
 			    </tr>
 			    <tr>
@@ -228,7 +228,7 @@
 			      <td class="col-md-2">{{# tenant.strings.stockItems}}{{tenant.strings.stockItems}}{{else}}Stock Items{{/}}</td>
 			      <td class="col-md-8">{{currentSummary.stockItems}}</td>
 			      <td class="col-md-2">
-			        <a aria-hidden="true" class="glyphicon glyphicon-btn glyphicon-cloud-download" on-click="download('stock-items')" title="Download CSV file"></a>
+			        <a aria-hidden="true" class="glyphicon glyphicon-btn glyphicon-cloud-download" on-click="@this.download('stock-items')" title="Download CSV file"></a>
 			      </td>
 			    </tr>
 			    <tr>
@@ -236,7 +236,7 @@
 			      <td class="col-md-2">{{# tenant.strings.stockCategories}}{{tenant.strings.stockCategories}}{{else}}Stock Categories{{/}}</td>
 			      <td class="col-md-8">{{currentSummary.stockCategories}}</td>
 			      <td class="col-md-2">
-			        <a aria-hidden="true" class="glyphicon glyphicon-btn glyphicon-cloud-download" on-click="download('stock-categories')" title="Download CSV file"></a>
+			        <a aria-hidden="true" class="glyphicon glyphicon-btn glyphicon-cloud-download" on-click="@this.download('stock-categories')" title="Download CSV file"></a>
 			      </td>
 			    </tr>
 			    <tr>
@@ -244,7 +244,7 @@
 			      <td class="col-md-2">{{# tenant.strings.tasks}}{{tenant.strings.tasks}}{{else}}Tasks{{/}}</td>
 			      <td class="col-md-8">{{currentSummary.tasks}}</td>
 			      <td class="col-md-2">
-			        <a aria-hidden="true" class="glyphicon glyphicon-btn glyphicon-cloud-download" on-click="download('tasks')" title="Download CSV file"></a>
+			        <a aria-hidden="true" class="glyphicon glyphicon-btn glyphicon-cloud-download" on-click="@this.download('tasks')" title="Download CSV file"></a>
 			      </td>
 			    </tr>
 			  </tbody>

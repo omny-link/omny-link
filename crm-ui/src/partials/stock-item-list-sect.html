@@ -45,19 +45,19 @@
     <thead>
       <tr>
         <th></th>
-        <th on-click="sort:name">{{#tenant.strings.stockItemName}}{{tenant.strings.stockItemName}}{{else}}Name{{/}}<span class="sortable {{ sorted('name') }} glyphicon glyphicon-btn "></th>
+        <th on-click="['sort','name']">{{#tenant.strings.stockItemName}}{{tenant.strings.stockItemName}}{{else}}Name{{/}}<span class="sortable {{ sorted('name') }} glyphicon glyphicon-btn "></th>
         {{#tenant.features.stockCategory}}
-          <th on-click="sort:stockCategoryName">{{#tenant.strings.stockCategory}}{{tenant.strings.stockCategory}}{{else}}Category{{/}}<span class="sortable {{ sorted('stockCategoryName') }} glyphicon"></th>
+          <th on-click="['sort','stockCategoryName']">{{#tenant.strings.stockCategory}}{{tenant.strings.stockCategory}}{{else}}Category{{/}}<span class="sortable {{ sorted('stockCategoryName') }} glyphicon"></th>
         {{/}}
         {{#if stockTypes!=undefined}}
-          <th on-click="sort:tags">{{#tenant.strings.tags}}{{tenant.strings.tags}}{{else}}Tags{{/}}<span class="sortable {{ sorted('tags') }} glyphicon"></th>
+          <th on-click="['sort','tags']">{{#tenant.strings.tags}}{{tenant.strings.tags}}{{else}}Tags{{/}}<span class="sortable {{ sorted('tags') }} glyphicon"></th>
         {{/if}}
-        <th on-click="sort:status">{{#tenant.strings.status}}{{tenant.strings.status}}{{else}}Status{{/}}<span class="sortable {{ sorted('status') }} glyphicon glyphicon-btn "></th>
+        <th on-click="['sort','status']">{{#tenant.strings.status}}{{tenant.strings.status}}{{else}}Status{{/}}<span class="sortable {{ sorted('status') }} glyphicon glyphicon-btn "></th>
         {{#tenant.features.stockPricing}}
-          <th on-click="sort:unitPrice">{{#tenant.strings.unitPrice}}{{tenant.strings.unitPrice}}{{else}}Unit Price{{/}}<span class="sortable {{ sorted('unitPrice') }} glyphicon"></th>
+          <th on-click="['sort','unitPrice']">{{#tenant.strings.unitPrice}}{{tenant.strings.unitPrice}}{{else}}Unit Price{{/}}<span class="sortable {{ sorted('unitPrice') }} glyphicon"></th>
         {{/}}
-        <th on-click="sort:created">{{#tenant.strings.created}}{{tenant.strings.created}}{{else}}Created{{/}}<span class="sortable {{ sorted('created') }} glyphicon"></th>
-        <th class="" on-click="sort:lastUpdated">{{#tenant.strings.latUpdated}}{{tenant.strings.lastUpdated}}{{else}}Last Updated{{/}}<span class="sortable {{ sorted('lastUpdated') }} glyphicon"></span></th>
+        <th on-click="['sort','created']">{{#tenant.strings.created}}{{tenant.strings.created}}{{else}}Created{{/}}<span class="sortable {{ sorted('created') }} glyphicon"></th>
+        <th class="" on-click="['sort','lastUpdated']">{{#tenant.strings.latUpdated}}{{tenant.strings.lastUpdated}}{{else}}Last Updated{{/}}<span class="sortable {{ sorted('lastUpdated') }} glyphicon"></span></th>
         <th class="col-actions">Actions</th>
       </tr>
     </thead>
@@ -65,24 +65,24 @@
     {{#each sort(stockItems,sortColumn,sortAsc):i}}
       {{# matchSearch(this) && matchFilter(this) }}
           <tr data-href="{{id}}">
-            <td on-click="edit(this)">{{i+1}}</td>
-            <td on-click="edit(this)">{{name}}</td>
+            <td on-click="@this.edit(this)">{{i+1}}</td>
+            <td on-click="@this.edit(this)">{{name}}</td>
             {{#tenant.features.stockCategory}}
-              <td on-click="edit(this)">{{stockCategoryName}}</td>
+              <td on-click="@this.edit(this)">{{stockCategoryName}}</td>
             {{/}}
             {{#if stockTypes != undefined}}
-              <td on-click="edit(this)">{{tags}}</td>
+              <td on-click="@this.edit(this)">{{tags}}</td>
             {{/if}}
-            <td on-click="edit(this)">{{status}}</td>
+            <td on-click="@this.edit(this)">{{status}}</td>
             {{#tenant.features.stockPricing}}
-              <td on-click="edit(this)">{{#price == undefined || price == 0}}P.O.A.{{else}}{{price}}{{/}}</td>
+              <td on-click="@this.edit(this)">{{#price == undefined || price == 0}}P.O.A.{{else}}{{price}}{{/}}</td>
             {{/}}
-            <td on-click="edit(this)">{{formatDate(created)}}</td>
-            <td on-click="edit(this)">{{formatDate(lastUpdated)}}</td>
+            <td on-click="@this.edit(this)">{{formatDate(created)}}</td>
+            <td on-click="@this.edit(this)">{{formatDate(lastUpdated)}}</td>
             <td class="col-actions">
               <a class="clickable glyphicon glyphicon-btn glyphicon-transfer" aria-hidden="true" on-click="mergeStockItems(this)" style="display:none;" title="Merge two records"></a>
-              <a class="clickable admin glyphicon glyphicon-btn glyphicon-remove" aria-hidden="true" on-click="delete(this)" title="Delete this record"></a>
-              <a class="clickable glyphicon glyphicon-btn glyphicon-pencil" aria-hidden="true" on-click="edit(this)" title="View or edit this record"></a>
+              <a class="clickable admin glyphicon glyphicon-btn glyphicon-remove" aria-hidden="true" on-click="@this.delete(this)" title="Delete this record"></a>
+              <a class="clickable glyphicon glyphicon-btn glyphicon-pencil" aria-hidden="true" on-click="@this.edit(this)" title="View or edit this record"></a>
             </td>
           </tr>
       {{/}}
@@ -106,8 +106,8 @@
         <button class="btn btn-primary" on-click="addResource()" type="button">Select Files</button>
       </div>
       <div class="pull-right">
-        <button class="btn" on-click="hideUpload()" type="button">Cancel</button>
-        <button class="btn" on-click="upload('uploadForm')" type="button">Upload</button>
+        <button class="btn" on-click="@this.hideUpload()" type="button">Cancel</button>
+        <button class="btn" on-click="@this.upload('uploadForm')" type="button">Upload</button>
       </div>
     </fieldset>
   </form>

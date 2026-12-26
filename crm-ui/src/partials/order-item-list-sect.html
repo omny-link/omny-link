@@ -48,13 +48,13 @@
                   <td>{{current.orderItems[j].id}}</td>
                 {{/}}
                 {{#tenant.features.catalog}}
-                  <td on-click="toggleEditOrderItem(current.orderItems[j],j)">
+                  <td on-click="@this.toggleEditOrderItem(current.orderItems[j],j)">
                     <span title="{{#tenant.strings.stockItemHint}}{{tenant.strings.stockItemHint}}{{else}}Stock item{{/}}">{{#stockItem}}{{stockItem.name}}{{else}}n/a{{/}}</span>
                   </td>
                 {{/}}
                 {{#tenant.orderItemFields:k}}
                   {{#if summary==true}}
-                    <td class="{{type}} {{k>3 ? 'hidden-sm' : ''}} {{k>2 ? 'hidden-xs' : ''}}" on-click="toggleEditOrderItem(current.orderItems[j],j)">
+                    <td class="{{type}} {{k>3 ? 'hidden-sm' : ''}} {{k>2 ? 'hidden-xs' : ''}}" on-click="@this.toggleEditOrderItem(current.orderItems[j],j)">
                       {{#if type=='date'}}
                         <span title="{{hint}}">{{formatDate(customFields[name])}}</span>
                       {{else}}
@@ -64,9 +64,9 @@
                   {{/if}}
                 {{/}}
                 <td class="col-actions">
-                  <a class="glyphicon glyphicon-btn glyphicon-pencil" aria-hidden="true" on-click="toggleEditOrderItem(current.orderItems[j],j)" title="Edit this record"></a>
+                  <a class="glyphicon glyphicon-btn glyphicon-pencil" aria-hidden="true" on-click="@this.toggleEditOrderItem(current.orderItems[j],j)" title="Edit this record"></a>
                   {{#if matchRole('admin')}}
-                    <a class="glyphicon glyphicon-btn glyphicon-remove" aria-hidden="true" on-click="deleteOrderItem(current.orderItems[j],j)" title="Delete this record"></a>
+                    <a class="glyphicon glyphicon-btn glyphicon-remove" aria-hidden="true" on-click="@this.deleteOrderItem(current.orderItems[j],j)" title="Delete this record"></a>
                   {{/if}}
                 </td>
               </tr>

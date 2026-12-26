@@ -134,15 +134,15 @@
           <li class="form-group">
             <div class="btn-group col-md-offset-4 col-sm-offset-4" role="group" aria-label="...">
               <a class="glyphicon glyphicon-btn kp-icon-twitter{{^current.account.twitter}} disabled{{/}}" {{#current.account.twitter}}href="https://twitter.com/{{current.account.twitter}}"{{else}}disabled {{/}} target="_newtab"></a>
-              <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="showSocial('twitter','current.account.twitter')"></a>
+              <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="@this.showSocial('twitter','current.account.twitter')"></a>
             </div>
             <div class="btn-group" role="group" aria-label="...">
               <a class="glyphicon glyphicon-btn kp-icon-linkedin{{^current.account.linkedIn}} disabled{{/}}" {{#current.account.linkedIn}}href="{{current.account.linkedIn}}"{{else}}disabled {{/}} target="_newtab"></a>
-              <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="showSocial('linkedIn','current.account.linkedIn')"></a>
+              <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="@this.showSocial('linkedIn','current.account.linkedIn')"></a>
             </div>
             <div class="btn-group" role="group" aria-label="...">
               <a class="glyphicon glyphicon-btn kp-icon-facebook{{^current.account.facebook}} disabled{{/}}" {{#current.account.facebook}}href="{{current.account.facebook}}"{{/}} target="_newtab"></a>
-              <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="showSocial('facebook','current.account.facebook')"></a>
+              <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="@this.showSocial('facebook','current.account.facebook')"></a>
             </div>
           </li>
         {{/if}}

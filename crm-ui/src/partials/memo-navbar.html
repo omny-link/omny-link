@@ -13,10 +13,10 @@
    License for the specific language governing permissions and limitations under
    the License.
 -->
-<a id="memosTableToggle" class="clickable glyphicon glyphicon-btn kp-icon-caret-down" aria-hidden="true" on-click="toggleResults()" title="Collapse or expand the memo table"></a>
+<a id="memosTableToggle" class="clickable glyphicon glyphicon-btn kp-icon-caret-down" aria-hidden="true" on-click="@this.toggleResults()" title="Collapse or expand the memo table"></a>
 <span>Templates</span>
-<a class="clickable glyphicon glyphicon-btn glyphicon-plus" aria-hidden="true" on-click="add()" title="Add a new memo"></a>
-<a class="clickable glyphicon glyphicon-btn glyphicon-refresh" aria-hidden="true" on-click="fetch()" title="Refresh the list"></a>
+<a class="clickable glyphicon glyphicon-btn glyphicon-plus" aria-hidden="true" on-click="@this.add()" title="Add a new memo"></a>
+<a class="clickable glyphicon glyphicon-btn glyphicon-refresh" aria-hidden="true" on-click="@this.fetch()" title="Refresh the list"></a>
 <input type="search" class="form-control search" placeholder="Search" value="{{searchTerm}}">
 <a class="glyphicon glyphicon-btn glyphicon-search" aria-hidden="true" title="Search for matching templates"></a>
 <a class="clickable dropdown" aria-hidden="true" id="filterBtn" title="Show filters">
@@ -24,10 +24,10 @@
     <a class="clickable glyphicon glyphicon-btn glyphicon-filter dropdown" aria-hidden="true" title="Show filters"> <span class="caret"></a>
   </a>
   <ul class="dropdown dropdown-menu" id="filterMenu" role="menu">
-    <li on-click="search()">Show All</li>
+    <li on-click="@this.search()">Show All</li>
     <li class="divider"></li>
-    <li on-click="search('status:draft')">Draft</li>
-    <li on-click="search('status:review')">Pending Review</li>
-    <li on-click="search('status:published')">Published</li>
+    <li on-click="@this.search('status:draft')">Draft</li>
+    <li on-click="@this.search('status:review')">Pending Review</li>
+    <li on-click="@this.search('status:published')">Published</li>
   </ul>
 </a>

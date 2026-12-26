@@ -419,7 +419,7 @@ var ractive = new BaseRactive({
           if ('_embedded' in data) {
             data = data._embedded.orders;
           }
-          ractive.merge('orders', data);
+          ractive.set('orders', data);
           ractive.initControls();
           if (ractive.hasRole('admin')) $('.admin').show();
           if (ractive.fetchCallbacks!=null) ractive.fetchCallbacks.fire();

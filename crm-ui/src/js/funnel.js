@@ -260,9 +260,9 @@ var ractive = new BaseRactive({
       crossDomain: true,
       success: function( data ) {
         if ('_embedded' in data) {
-          ractive.merge('accounts', data._embedded.accounts);
+          ractive.set('accounts', data._embedded.accounts);
         } else {
-          ractive.merge('accounts', data);
+          ractive.set('accounts', data);
         }
         if (ractive.hasRole('admin')) $('.admin').show();
         if (ractive.hasRole('power-user')) $('.power-user').show();
@@ -281,9 +281,9 @@ var ractive = new BaseRactive({
       crossDomain: true,
       success: function( data ) {
         if ('_embedded' in data) {
-          ractive.merge('contacts', data._embedded.contacts);
+          ractive.set('contacts', data._embedded.contacts);
         } else {
-          ractive.merge('contacts', data);
+          ractive.set('contacts', data);
         }
         if (ractive.hasRole('admin')) $('.admin').show();
         if (ractive.hasRole('power-user')) $('.power-user').show();
@@ -302,9 +302,9 @@ var ractive = new BaseRactive({
       crossDomain: true,
       success: function( data ) {
         if ('_embedded' in data) {
-          ractive.merge('orders', data._embedded.accounts);
+          ractive.set('orders', data._embedded.accounts);
         } else {
-          ractive.merge('orders', data);
+          ractive.set('orders', data);
         }
         if (ractive.hasRole('admin')) $('.admin').show();
         if (ractive.hasRole('power-user')) $('.power-user').show();
@@ -345,7 +345,7 @@ var ractive = new BaseRactive({
       funnelData[i] = [d,data.stages[d]==undefined ? 0 :data.stages[d], ColorLuminance(color,EDGE_LUMINANCE), ColorLuminance(color,CENTER_LUMINANCE)];
       if (!haveFunnel) haveFunnel = (data.stages[d]>0);
     });
-    ractive.merge('funnel.data',funnelData);
+    ractive.set('funnel.data',funnelData);
     // TODO a bug? If all funnel data is 0 chart does not render
     if (haveFunnel) {
       var chart = new D3Funnel('#funnel');

@@ -13,10 +13,10 @@
    License for the specific language governing permissions and limitations under
    the License.
 -->
-<a id="definitionsTableToggle" class="clickable glyphicon icon-btn kp-icon-caret-down" aria-hidden="true" on-click="toggleResults()" title="Collapse or expand the definition table"></a>
+<a id="definitionsTableToggle" class="clickable glyphicon icon-btn kp-icon-caret-down" aria-hidden="true" on-click="@this.toggleResults()" title="Collapse or expand the definition table"></a>
 <span>Definitions</span>
-<a class="clickable glyphicon icon-btn kp-icon-plus" aria-hidden="true" on-click="addProcess()" title="Add a new process"></a>
-<a class="clickable glyphicon icon-btn kp-icon-refresh" aria-hidden="true" on-click="fetch()"></a>
+<a class="clickable glyphicon icon-btn kp-icon-plus" aria-hidden="true" on-click="@this.addProcess()" title="Add a new process"></a>
+<a class="clickable glyphicon icon-btn kp-icon-refresh" aria-hidden="true" on-click="@this.fetch()"></a>
 <input type="search" class="form-control search" placeholder="Search" value="{{searchTerm}}">
 <a class="glyphicon icon-btn kp-icon-search" aria-hidden="true" title="Search for matching process definitions"></a>
 <a class="clickable dropdown" aria-hidden="true" id="filterBtn" title="Show filters">
@@ -24,20 +24,20 @@
     <a class="clickable glyphicon icon-btn kp-icon-filter2 dropdown" aria-hidden="true" title="Show filters"> <span class="caret"></a>
   </a>
   <ul class="dropdown dropdown-menu" id="filterMenu" role="menu">
-    <li on-click="search()">Show All</li>
-    <li on-click="search('version:latest')">Latest Only</li>
+    <li on-click="@this.search()">Show All</li>
+    <li on-click="@this.search('version:latest')">Latest Only</li>
     <li class="divider"></li>
-    <li on-click="search('category:acctmgmt')">Account Management</li>
-    <li on-click="search('category:alerts')">Alerts</li>
-    <li on-click="search('category:custmgmt')">Contact</li>
-    <li on-click="search('category:catalog')">Stock & Orders</li>
-    <li on-click="search('category:support')">Support</li>
-    <li on-click="search('category:memos')">Templates</li>
-    <li on-click="search('category:website')">Website</li>
-    <li on-click="search('category:casemgmt')">Work</li>
+    <li on-click="@this.search('category:acctmgmt')">Account Management</li>
+    <li on-click="@this.search('category:alerts')">Alerts</li>
+    <li on-click="@this.search('category:custmgmt')">Contact</li>
+    <li on-click="@this.search('category:catalog')">Stock & Orders</li>
+    <li on-click="@this.search('category:support')">Support</li>
+    <li on-click="@this.search('category:memos')">Templates</li>
+    <li on-click="@this.search('category:website')">Website</li>
+    <li on-click="@this.search('category:casemgmt')">Work</li>
     <li class="divider"></li>
-    <li on-click="search('!executable')">Documentation</li>
-    <li on-click="search('executable')">Executable</li>
+    <li on-click="@this.search('!executable')">Documentation</li>
+    <li on-click="@this.search('executable')">Executable</li>
     <li class="divider"></li>
     <li onclick="ractive.search('category:{{tenant.id}}')">{{tenant.id.toLabel()}} extensions</li>
   </ul>

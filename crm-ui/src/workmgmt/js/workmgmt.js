@@ -343,7 +343,7 @@ var ractive = new BaseRactive({
 
         if (jqXHR.status == 200) {
           ractive.showMessage('Fetched tasks successfully');
-          ractive.merge('tasks', data);
+          ractive.set('tasks', data);
           ractive.set('xTasks', ractive.get('tasks'));
           if (ractive.hasRole('admin')) $('.admin').show();
           ractive.showSearchMatched();

@@ -25,9 +25,9 @@
       {{else}}
         <h2 class="edit-form">
           <img class="img-rounded" src="//www.gravatar.com/avatar/{{hash(current.email)}}?d=blank&s=36" style="margin-top:-10px"/>
-          <span contenteditable id="curTitle2" on-focus="editField('#curTitle2','current.title')" on-blur="updateField('#curTitle2','current.title')">{{current.title}}</span>
-          <span contenteditable id="curFirstName2" on-focus="editField('#curFirstName2','current.firstName')" on-blur="updateField('#curFirstName2','current.firstName')">{{current.firstName}}</span>
-          <span contenteditable id="curLastName2" on-focus="editField('#curLastName2','current.lastName')" on-blur="updateField('#curLastName2','current.lastName')">{{current.lastName}}</span>
+          <span contenteditable id="curTitle2" on-focus="@this.editField('#curTitle2','current.title')" on-blur="@this.updateField('#curTitle2','current.title')">{{current.title}}</span>
+          <span contenteditable id="curFirstName2" on-focus="@this.editField('#curFirstName2','current.firstName')" on-blur="@this.updateField('#curFirstName2','current.firstName')">{{current.firstName}}</span>
+          <span contenteditable id="curLastName2" on-focus="@this.editField('#curLastName2','current.lastName')" on-blur="@this.updateField('#curLastName2','current.lastName')">{{current.lastName}}</span>
           {{#if (current.phone1 != undefined || current.phone2 != undefined) && (current.phone1 != '' || current.phone2 != '')}}
             {{#if (current.phone1 != undefined && current.phone1 != '')}}
               <a class="clickable glyphicon glyphicon-btn glyphicon-earphone" href="tel:{{current.phone1}}" title="Click to call"></a>
@@ -117,7 +117,7 @@
           {{#tenant.features.marketing || tenant.features.stage}}
             <li class="form-group">
               <label class="col-md-4 col-sm-4 col-xs-4">{{#tenant.strings.contactStage}}{{tenant.strings.contactStage}}{{else}}Stage{{/}}:</label>
-              <input class="form-control" list="contactStages" maxlength="30" placeholder="Start typing to filter options" id="curStage" on-blur="initAutoComplete()" value="{{current.stage}}">
+              <input class="form-control" list="contactStages" maxlength="30" placeholder="Start typing to filter options" id="curStage" on-blur="@this.initAutoComplete()" value="{{current.stage}}">
               <p class="col-md-offset-4 hidden-sm hidden-xs help-block">{{#tenant.strings.contactStageHint}}{{tenant.strings.contactStageHint}}{{else}}How far through the sales pipeline are you with this contact?{{/}}</p>
             </li>
             {{# haveStageReasons() }}
@@ -207,15 +207,15 @@
                 <li>
                   <div class="btn-group col-md-offset-4 col-sm-offset-4" role="group" aria-label="...">
                     <a class="glyphicon glyphicon-btn kp-icon-twitter{{^current.twitter}} disabled{{/}}" {{#current.twitter}}href="https://twitter.com/{{current.twitter}}"{{else}}disabled {{/}} target="_newtab"></a>
-                    <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="showSocial('twitter','current.twitter')"></a>
+                    <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="@this.showSocial('twitter','current.twitter')"></a>
                   </div>
                   <div class="btn-group" role="group" aria-label="...">
                     <a class="glyphicon glyphicon-btn kp-icon-linkedin{{^current.linkedIn}} disabled{{/}}" {{#current.linkedIn}}href="{{current.linkedIn}}"{{else}}disabled {{/}} target="_newtab"></a>
-                    <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="showSocial('linkedIn','current.linkedIn')"></a>
+                    <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="@this.showSocial('linkedIn','current.linkedIn')"></a>
                   </div>
                   <div class="btn-group" role="group" aria-label="...">
                     <a class="glyphicon glyphicon-btn kp-icon-facebook{{^current.facebook}} disabled{{/}}" {{#current.facebook}}href="{{current.facebook}}"{{/}} target="_newtab"></a>
-                    <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="showSocial('facebook','current.facebook')"></a>
+                    <a class="glyphicon glyphicon-btn glyphicon-pencil" on-click="@this.showSocial('facebook','current.facebook')"></a>
                   </div>
                 </li>
               {{/if}}

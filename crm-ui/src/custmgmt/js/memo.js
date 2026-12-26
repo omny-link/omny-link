@@ -202,9 +202,9 @@ var ractive = new BaseRactive({
       crossDomain: true,
       success: function( data ) {
         if ('_embedded' in data) {
-          ractive.merge('memos', data._embedded.memos);
+          ractive.set('memos', data._embedded.memos);
         } else {
-          ractive.merge('memos', data);
+          ractive.set('memos', data);
         }
         if (ractive.hasRole('admin')) $('.admin').show();
         if (ractive.fetchCallbacks!=null) ractive.fetchCallbacks.fire();

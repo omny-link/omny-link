@@ -266,9 +266,9 @@ var ractive = new BaseRactive({
       crossDomain: true,
       success: function( data ) {
         if ('_embedded' in data) {
-          ractive.merge('stockItems', data._embedded.stockItems);
+          ractive.set('stockItems', data._embedded.stockItems);
         } else {
-          ractive.merge('stockItems', data);
+          ractive.set('stockItems', data);
         }
         if (ractive.hasRole('admin')) $('.admin').show();
         if (ractive.fetchCallbacks!=null) ractive.fetchCallbacks.fire();
@@ -303,9 +303,9 @@ var ractive = new BaseRactive({
       crossDomain: true,
       success: function( data ) {
         if ('_embedded' in data) {
-          ractive.merge('stockCategories', data._embedded.stockCategories);
+          ractive.set('stockCategories', data._embedded.stockCategories);
         } else {
-          ractive.merge('stockCategories', data);
+          ractive.set('stockCategories', data);
         }
         // set up stockCategory typeahead
         var stockCategories = jQuery.map( ractive.get('stockCategories'), function(n) {
