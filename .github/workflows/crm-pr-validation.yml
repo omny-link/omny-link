@@ -1,0 +1,116 @@
+name: CRM PR validation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Verify, native image and API tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: crm_test
+          POSTGRES_USER: crm_test
+          POSTGRES_PASSWORD: local_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U crm_test -d crm_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      SPRING_CONFIG_LOCATION: classpath:/application.properties
+      SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/crm_test
+      SPRING_DATASOURCE_USERNAME: crm_test
+      SPRING_DATASOURCE_PASSWORD: local_test_only
+      SPRING_JPA_HIBERNATE_DDL_AUTO: create-drop
+      SERVER_ADDRESS: 127.0.0.1
+      SERVER_PORT: 18089
+      CRM_API_BASE_URL: http://127.0.0.1:18089
+      CRM_API_DISPOSABLE: 'true'
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: api-tests/package-lock.json
+
+      - name: Set up Helm
+        uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4.3.1
+        with:
+          version: v3.16.4
+
+      - name: Check formatting and verify server reactor
+        run: |
+          mvn -B -ntp spotless:check
+          mvn -B -ntp -pl crm-server -am clean install
+
+      - name: Lint and render Helm chart
+        run: |
+          helm lint crm-server/helm
+          helm template crm-test crm-server/helm > "$RUNNER_TEMP/helm-rendered.yaml"
+
+      - name: Install API test dependencies
+        run: npm ci --prefix api-tests --ignore-scripts --no-audit --no-fund
+
+      - name: Test JVM server against PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -jar crm-server/target/crm-server-*-SNAPSHOT.jar > "$RUNNER_TEMP/crm-jvm.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 60 --retry-delay 2 --retry-connrefused --retry-all-errors --max-time 2 "$CRM_API_BASE_URL/actuator/health"
+          npm --prefix api-tests test
+          mkdir -p "$RUNNER_TEMP/api-jvm"
+          cp api-tests/test-results/results.xml "$RUNNER_TEMP/api-jvm/results.xml"
+
+      - name: Build native container image
+        run: mvn -B -ntp -f crm-server/pom.xml -Pnative -Dspring-boot.build-image.imageName=crm-server-native:pr spring-boot:build-image
+
+      - name: Test native container against PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'docker logs crm-native-test > "$RUNNER_TEMP/crm-native.log" 2>&1 || true; docker rm -f crm-native-test >/dev/null 2>&1 || true' EXIT
+          docker run --detach --name crm-native-test --network host \
+            --env SPRING_CONFIG_LOCATION --env SPRING_DATASOURCE_URL \
+            --env SPRING_DATASOURCE_USERNAME --env SPRING_DATASOURCE_PASSWORD \
+            --env SPRING_JPA_HIBERNATE_DDL_AUTO --env SERVER_ADDRESS --env SERVER_PORT \
+            crm-server-native:pr
+          curl --fail --silent --show-error --retry 60 --retry-delay 2 --retry-connrefused --retry-all-errors --max-time 2 "$CRM_API_BASE_URL/actuator/health"
+          npm --prefix api-tests test
+
+      - name: Upload test reports and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: crm-pr-test-results
+          if-no-files-found: warn
+          path: |
+            **/target/surefire-reports/**
+            api-tests/test-results/**
+            ${{ runner.temp }}/api-jvm/**
+            ${{ runner.temp }}/crm-jvm.log
+            ${{ runner.temp }}/crm-native.log
+            ${{ runner.temp }}/helm-rendered.yaml

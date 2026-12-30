@@ -67,6 +67,7 @@ public class NumberSequence {
     private Long lastUsed;
 
     @Transient
+    @org.springframework.data.annotation.Transient
     @XmlElement(name = "link", namespace = Link.ATOM_NAMESPACE)
     @JsonProperty("links")
     @JsonView({ NumberSequenceViews.Summary.class })

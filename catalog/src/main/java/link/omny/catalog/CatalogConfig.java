@@ -25,6 +25,7 @@ import org.springframework.core.env.Environment;
 import org.springframework.data.domain.AuditorAware;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import tools.jackson.databind.MapperFeature;
 import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -48,6 +49,11 @@ public class CatalogConfig {
         if (Boolean.parseBoolean(env.getProperty(
                 "spring.jackson.serialization.indent_output", "false"))) {
             builder.enable(SerializationFeature.INDENT_OUTPUT);
+        }
+
+        if (env.getProperty("spring.jackson.mapper.default-view-inclusion",
+                Boolean.class, false)) {
+            builder.enable(MapperFeature.DEFAULT_VIEW_INCLUSION);
         }
 
         // Configure property inclusion based on

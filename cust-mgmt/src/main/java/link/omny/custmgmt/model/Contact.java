@@ -52,6 +52,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonView;
 import lombok.AllArgsConstructor;
@@ -92,7 +93,7 @@ import link.omny.supportservices.model.Note;
 @Accessors(chain = true)
 @EqualsAndHashCode(callSuper = true, exclude = { "account" })
 @AllArgsConstructor
-@NoArgsConstructor
+@NoArgsConstructor(onConstructor_ = @JsonCreator)
 public class Contact extends Auditable<String> implements Serializable {
 
     private static final String DELETED = "deleted";
