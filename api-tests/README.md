@@ -12,6 +12,7 @@ then run `npm test`. The suite exits nonzero for failures or no tests and writes
 JUnit output to `test-results/results.xml`.
 
 The caller is responsible for starting, isolating, and stopping the server and
-database. Future CI work will provision PostgreSQL and exercise both runtime
-types. Legacy Jasmine scenarios must remain until replacement coverage is in
-place and passing.
+database. The draft PR workflow provisions PostgreSQL and runs this suite
+against both runtime types; that workflow and the native image still require an
+end-to-end CI run. Legacy Jasmine scenarios must remain until replacement
+coverage is in place and passing.

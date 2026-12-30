@@ -19,6 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.lang.reflect.Field;
 import java.util.List;
 
+import jakarta.persistence.Transient;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.hateoas.Link;
 import tools.jackson.databind.JsonNode;
@@ -29,7 +31,8 @@ class NumberSequenceTest {
     @Test
     void linksRemainTransientAndSerializable() throws NoSuchFieldException {
         Field links = NumberSequence.class.getDeclaredField("links");
-        assertTrue(links.isAnnotationPresent(jakarta.persistence.Transient.class));
+        boolean jpaTransient = links.isAnnotationPresent(Transient.class);
+        assertTrue(jpaTransient);
         assertTrue(links.isAnnotationPresent(
                 org.springframework.data.annotation.Transient.class));
 
@@ -37,7 +40,7 @@ class NumberSequenceTest {
         sequence.setLinks(List.of(Link.of("/sequences/Contact")));
         JsonNode json = new ObjectMapper().valueToTree(sequence);
 
-        assertEquals("/sequences/Contact", json.get("links").get(0)
-                .get("href").asString());
+        String href = json.get("links").get(0).get("href").asString();
+        assertEquals("/sequences/Contact", href);
     }
 }
